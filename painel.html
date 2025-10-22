@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel do Membro - Impulso Local</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Proxima+Nova:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Plataforma de crowdfunding para fortalecer mercados locais com transparência e impacto.">
+<link rel="canonical" href="https://impulso-local.vercel.app/painel.html">
+</head>
+<body id="conteudo-principal">
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">Impulso Local</a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="sobre.html">Sobre nós</a></li>
+                    <li><a href="ongs.html">Mercados</a></li>
+                    <li><a href="como-ajudar.html">Como Ajudar</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                    <li><a href="painel.html" class="active">Meu Painel</a></li>
+                </ul>
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Painel Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Meu Painel</h2>
+            <p class="section-subtitle">Gerencie suas contribuições e acompanhe o progresso das Mercados</p>
+            
+            <div class="member-dashboard">
+                <div class="dashboard-sidebar">
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <div style="width: 80px; height: 80px; border-radius: 50%; background-color: var(--primary-color); color: white; display: flex; justify-content: center; align-items: center; font-size: 2rem; margin: 0 auto 10px;">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3 id="user-name">Nome do Usuário</h3>
+                        <p id="user-email" style="color: var(--text-light); font-size: 0.9rem;">email@exemplo.com</p>
+                    </div>
+                    <ul class="dashboard-menu">
+                        <li><a href="#" class="active">Meu Perfil</a></li>
+                        <li><a href="#">Minhas Contribuições</a></li>
+                        <li><a href="#">Mercados Favoritas</a></li>
+                        <li><a href="#">Mensagens</a></li>
+                        <li><a href="#">Configurações</a></li>
+                        <li><a href="#" id="logout-btn">Sair</a></li>
+                    </ul>
+                </div>
+                <div class="dashboard-content">
+                    <h3>Meu Perfil</h3>
+                    <div style="margin-top: 20px;">
+                        <div class="form-group">
+                            <label class="form-label">Nome completo</label>
+                            <input type="text" class="form-input" value="Nome do Usuário" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">E-mail</label>
+                            <input type="email" class="form-input" value="email@exemplo.com" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Telefone</label>
+                            <input type="tel" class="form-input" placeholder="Adicione seu telefone">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Endereço</label>
+                            <input type="text" class="form-input" placeholder="Adicione seu endereço">
+                        </div>
+                        <button class="btn btn-primary">Atualizar Perfil</button>
+                    </div>
+                    
+                    <h3 style="margin-top: 40px;">Minhas Contribuições Recentes</h3>
+                    <div style="margin-top: 20px;">
+                        <div style="background-color: white; border-radius: var(--border-radius); padding: 15px; margin-bottom: 15px; box-shadow: var(--box-shadow);">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <h4>Irmã Marli</h4>
+                                    <p style="color: var(--text-light); font-size: 0.9rem;">Meta: Reforma da Biblioteca</p>
+                                </div>
+                                <div style="text-align: right;">
+                                    <span style="font-weight: 700; color: var(--primary-color);">R$ 100,00</span>
+                                    <p style="color: var(--text-light); font-size: 0.8rem;">15/05/2025</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="background-color: white; border-radius: var(--border-radius); padding: 15px; margin-bottom: 15px; box-shadow: var(--box-shadow);">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <h4>Lar de Maria</h4>
+                                    <p style="color: var(--text-light); font-size: 0.9rem;">Meta: Equipamentos Médicos</p>
+                                </div>
+                                <div style="text-align: right;">
+                                    <span style="font-weight: 700; color: var(--primary-color);">R$ 50,00</span>
+                                    <p style="color: var(--text-light); font-size: 0.8rem;">10/05/2025</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 style="margin-top: 40px;">Mercados que Você Apoia</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 15px; margin-top: 20px;">
+                        <div style="background-color: white; border-radius: var(--border-radius); padding: 15px; width: calc(50% - 7.5px); box-shadow: var(--box-shadow);">
+                            <img src="https://source.unsplash.com/random/300x200/?children" alt="Irmã Marli" style="width: 100%; border-radius: var(--border-radius); margin-bottom: 10px;">
+                            <h4>Irmã Marli</h4>
+                            <div class="progress-bar" style="margin: 10px 0;">
+                                <div class="progress-fill progress-fill-success" style="width: 60%;"></div>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; font-size: 0.9rem;">
+                                <span>60% financiado</span>
+                                <span>R$ 33.000 / R$ 55.000</span>
+                            </div>
+                            <a href="ong-detalhe.html?id=1" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Ver Detalhes</a>
+                        </div>
+                        <div style="background-color: white; border-radius: var(--border-radius); padding: 15px; width: calc(50% - 7.5px); box-shadow: var(--box-shadow);">
+                            <img src="https://source.unsplash.com/random/300x200/?elderly" alt="Lar de Maria" style="width: 100%; border-radius: var(--border-radius); margin-bottom: 10px;">
+                            <h4>Lar de Maria</h4>
+                            <div class="progress-bar" style="margin: 10px 0;">
+                                <div class="progress-fill progress-fill-warning" style="width: 45%;"></div>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; font-size: 0.9rem;">
+                                <span>45% financiado</span>
+                                <span>R$ 32.500 / R$ 73.000</span>
+                            </div>
+                            <a href="ong-detalhe.html?id=2" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Ver Detalhes</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-column">
+                <h3>Impulso Local</h3>
+                <p>Conectando pessoas que querem ajudar a Mercados que precisam de apoio.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Links Rápidos</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="sobre.html">Sobre nós</a></li>
+                    <li><a href="ongs.html">Mercados</a></li>
+                    <li><a href="como-ajudar.html">Como Ajudar</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contato</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-envelope"></i> contato@impulsolocal.org</li>
+                    <li><i class="fas fa-phone"></i> (11) 9999-9999</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Av. Paulista, 1000 - São Paulo/SP</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Impulso Local. Todos os direitos reservados. | Projeto Acadêmico</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+
+
+<a href="#conteudo-principal" class="skip-link" style="position:absolute;left:-999px;top:auto;width:1px;height:1px;overflow:hidden;">Pular para o conteúdo</a>
+
+</body>
+</html>

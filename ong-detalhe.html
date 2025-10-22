@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes da ONG - Impulso Local</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Proxima+Nova:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Estilos específicos para o modal de QR Code */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: #fff;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modal-close {
+            position: absolute;
+            right: 15px;
+            top: 10px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        .modal-qrcode {
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        .modal-qrcode img {
+            max-width: 250px;
+            margin: 20px auto;
+        }
+        
+        .modal-qrcode h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        .modal-qrcode p {
+            margin-bottom: 15px;
+        }
+    </style>
+<meta name="description" content="Plataforma de crowdfunding para fortalecer mercados locais com transparência e impacto.">
+<link rel="canonical" href="https://impulso-local.vercel.app/ong-detalhe.html">
+</head>
+<body id="conteudo-principal">
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">Impulso Local</a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="sobre.html">Sobre nós</a></li>
+                    <li><a href="ongs.html" class="active">Mercados</a></li>
+                    <li><a href="como-ajudar.html">Como Ajudar</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                    <li><a href="login.html">Entrar</a></li>
+                </ul>
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ONG Detail Section -->
+    <section class="section">
+        <div class="container">
+            <div class="ong-header">
+                <img id="ong-imagem" src="" alt="ONG" class="ong-image">
+                <div class="ong-info">
+                    <h2 id="ong-nome" class="section-title">Nome da ONG</h2>
+                    <div class="ong-meta">
+                        <span class="ong-location"><i class="fas fa-map-marker-alt"></i> Santo André, SP</span>
+                        <span class="ong-category"><i class="fas fa-tag"></i> Categoria</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="ong-tabs">
+                <button class="tab-btn active" data-tab="sobre">Sobre</button>
+                <button class="tab-btn" data-tab="metas">Metas</button>
+                <button class="tab-btn" data-tab="como-ajudar">Como Ajudar</button>
+            </div>
+            
+            <div class="tab-content active" id="tab-sobre">
+                <h3>Sobre a ONG</h3>
+                <p id="ong-descricao" style="white-space: pre-line;">Descrição da ONG</p>
+            </div>
+            
+            <div class="tab-content" id="tab-metas">
+                <h3>Metas</h3>
+                <div id="metas-container">
+                    <!-- Metas serão adicionadas via JavaScript -->
+                </div>
+            </div>
+            
+            <div class="tab-content" id="tab-como-ajudar">
+                <h3>Como Ajudar</h3>
+                <div class="cards-container">
+                    <div class="card">
+                        <div class="card-content" style="text-align: center;">
+                            <i class="fas fa-hand-holding-heart" style="font-size: 2.5rem; color: var(--primary-color); margin-bottom: 20px;"></i>
+                            <h3 class="card-title">Doação Financeira</h3>
+                            <p class="card-text">Contribua financeiramente para as metas da ONG. Você pode fazer doações pontuais ou recorrentes, de qualquer valor.</p>
+                            <button class="btn btn-primary donate-btn" style="margin-top: 20px;">Doar Agora</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-content" style="text-align: center;">
+                            <i class="fas fa-hands-helping" style="font-size: 2.5rem; color: var(--primary-color); margin-bottom: 20px;"></i>
+                            <h3 class="card-title">Voluntariado</h3>
+                            <p class="card-text">Doe seu tempo e habilidades para ajudar a ONG. Preencha o formulário abaixo para se cadastrar como voluntário.</p>
+                            <button class="btn btn-primary" style="margin-top: 20px;">Seja Voluntário</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-content" style="text-align: center;">
+                            <i class="fas fa-bullhorn" style="font-size: 2.5rem; color: var(--primary-color); margin-bottom: 20px;"></i>
+                            <h3 class="card-title">Divulgação</h3>
+                            <p class="card-text">Ajude a divulgar o trabalho da ONG nas redes sociais e entre seus amigos e familiares.</p>
+                            <button class="btn btn-primary" style="margin-top: 20px;">Compartilhar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal de Doação com QR Code -->
+    <div class="modal" id="donation-modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div class="modal-qrcode">
+                <h3>Faça sua contribuição</h3>
+                <p>Escaneie o QR Code abaixo com o aplicativo do seu banco para fazer uma doação via PIX:</p>
+                <img src="images/qrcode/qrcode-pix.png" alt="QR Code para doação via PIX">
+                <p>Após realizar a doação, envie o comprovante para <strong>contato@impulsolocal.org</strong></p>
+                <p>Agradecemos sua contribuição!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-column">
+                <h3>Impulso Local</h3>
+                <p>Conectando pessoas que querem ajudar a Mercados que precisam de apoio.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Links Rápidos</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="sobre.html">Sobre nós</a></li>
+                    <li><a href="ongs.html">Mercados</a></li>
+                    <li><a href="como-ajudar.html">Como Ajudar</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contato</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-envelope"></i> contato@impulsolocal.org</li>
+                    <li><i class="fas fa-phone"></i> (11) 9999-9999</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Av. Paulista, 1000 - Santo André/SP</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Impulso Local. Todos os direitos reservados. | Projeto Acadêmico</p>
+        </div>
+    </footer>
+
+    <!-- Chatbot -->
+    <div class="chatbot">
+        <div class="chatbot-toggle">
+            <i class="fas fa-comments"></i>
+        </div>
+        <div class="chatbot-container">
+            <div class="chatbot-header">
+                <div class="chatbot-title">Assistente Virtual</div>
+                <div class="chatbot-close"><i class="fas fa-times"></i></div>
+            </div>
+            <div class="chatbot-messages">
+                <!-- Mensagens serão adicionadas via JavaScript -->
+            </div>
+            <div class="chatbot-input">
+                <input type="text" placeholder="Digite sua mensagem...">
+                <button><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Ativar tabs
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const tab = this.getAttribute('data-tab');
+                
+                // Remover classe active de todos os botões e conteúdos
+                tabBtns.forEach(btn => btn.classList.remove('active'));
+                tabContents.forEach(content => content.classList.remove('active'));
+                
+                // Adicionar classe active ao botão clicado e conteúdo correspondente
+                this.classList.add('active');
+                document.getElementById(`tab-${tab}`).classList.add('active');
+            });
+        });
+
+        // Modal de Doação com QR Code
+        document.addEventListener('DOMContentLoaded', function() {
+            const modal = document.getElementById('donation-modal');
+            const donateBtns = document.querySelectorAll('.donate-btn');
+            const closeBtn = document.querySelector('.modal-close');
+            
+            donateBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    modal.style.display = 'flex';
+                });
+            });
+            
+            closeBtn.addEventListener('click', function() {
+                modal.style.display = 'none';
+            });
+            
+            window.addEventListener('click', function(event) {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        });
+    </script>
+
+
+<a href="#conteudo-principal" class="skip-link" style="position:absolute;left:-999px;top:auto;width:1px;height:1px;overflow:hidden;">Pular para o conteúdo</a>
+
+
+
+<section aria-labelledby="atualizacoes">
+  <h2 id="atualizacoes">Atualizações</h2>
+  <ul>
+    <li><strong>Mar 2025:</strong> Instalação de novas bancadas concluída (25%).</li>
+    <li><strong>Abr 2025:</strong> Treinamento de manipuladores finalizado (50%).</li>
+    <li><strong>Mai 2025:</strong> Reforma de boxes em andamento (70%).</li>
+  </ul>
+</section>
+<section aria-labelledby="plano-recursos">
+  <h2 id="plano-recursos">Plano de uso dos recursos</h2>
+  <table border="1" cellpadding="6" cellspacing="0" aria-label="Plano de uso dos recursos">
+    <thead><tr><th>Categoria</th><th>Percentual</th></tr></thead>
+    <tbody>
+      <tr><td>Infraestrutura</td><td>50%</td></tr>
+      <tr><td>Equipamentos</td><td>30%</td></tr>
+      <tr><td>Capacitação</td><td>10%</td></tr>
+      <tr><td>Comunicação</td><td>10%</td></tr>
+    </tbody>
+  </table>
+</section>
+<section aria-labelledby="marcos">
+  <h2 id="marcos">Marcos (milestones)</h2>
+  <ol>
+    <li>Meta 25%: compra de materiais (concluído)</li>
+    <li>Meta 50%: instalação de equipamentos (em progresso)</li>
+    <li>Meta 75%: reforma estrutural (planejado)</li>
+    <li>Meta 100%: inauguração e prestação de contas (planejado)</li>
+  </ol>
+</section>
+<section aria-labelledby="depoimentos">
+  <h2 id="depoimentos">Depoimentos</h2>
+  <blockquote>“O apoio da vizinhança acelerou nossa modernização.” — Mercado da Vila</blockquote>
+</section>
+
+</body>
+</html>
